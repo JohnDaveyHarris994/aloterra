@@ -1,0 +1,6 @@
+node_modules/
+.env
+saves/aloterra_world.json
+saves/backups/*.json
+*.log
+.DS_Store

@@ -1,0 +1,175 @@
+{
+  "prototypes": [
+    {
+      "id": "grass_tile",
+      "type": "tile",
+      "name": "Луговая трава",
+      "description": "Мягкий грунт умеренных равнин.",
+      "visual": { "color": "#6f9f58", "layer": "ground", "icon": "grass" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 1 },
+        "Terrain": { "biome": "grassland", "fertility": 0.8, "moisture": 0.45 },
+        "WorldGeneration": { "biome": "grassland", "role": "ground", "weight": 1 }
+      }
+    },
+    {
+      "id": "forest_floor",
+      "type": "tile",
+      "name": "Лесная подстилка",
+      "description": "Тёмная плодородная почва под деревьями.",
+      "visual": { "color": "#426c45", "layer": "ground", "icon": "forest-floor" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 0.92 },
+        "Terrain": { "biome": "forest", "fertility": 1, "moisture": 0.82 },
+        "WorldGeneration": { "biome": "forest", "role": "ground", "weight": 1 }
+      }
+    },
+    {
+      "id": "desert_sand",
+      "type": "tile",
+      "name": "Песок пустыни",
+      "description": "Сухой песок жаркого биома.",
+      "visual": { "color": "#d8b56c", "layer": "ground", "icon": "sand" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 0.82 },
+        "Terrain": { "biome": "desert", "fertility": 0.12, "moisture": 0.08 },
+        "WorldGeneration": { "biome": "desert", "role": "ground", "weight": 1 }
+      }
+    },
+    {
+      "id": "shore_sand",
+      "type": "tile",
+      "name": "Прибрежный песок",
+      "description": "Светлая полоса между сушей и водой.",
+      "visual": { "color": "#dfcf91", "layer": "ground", "icon": "shore" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 0.9 },
+        "Terrain": { "biome": "shore", "fertility": 0.2, "moisture": 0.7 },
+        "WorldGeneration": { "biome": "shore", "role": "ground", "weight": 1 }
+      }
+    },
+    {
+      "id": "shallow_water",
+      "type": "tile",
+      "name": "Мелководье",
+      "description": "По краю можно пройти, но медленно.",
+      "visual": { "color": "#4c9ca9", "layer": "ground", "icon": "shallow-water" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 0.58 },
+        "Terrain": { "biome": "shallow_water", "fertility": 0, "moisture": 1 },
+        "WorldGeneration": { "biome": "shallow_water", "role": "ground", "weight": 1 }
+      }
+    },
+    {
+      "id": "deep_water",
+      "type": "tile",
+      "name": "Глубокая вода",
+      "description": "Непроходимая глубокая вода.",
+      "visual": { "color": "#245779", "layer": "ground", "icon": "deep-water" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "movementMultiplier": 0 },
+        "Terrain": { "biome": "deep_water", "fertility": 0, "moisture": 1 },
+        "WorldGeneration": { "biome": "deep_water", "role": "ground", "weight": 1 }
+      }
+    },
+    {
+      "id": "mountain_rock",
+      "type": "tile",
+      "name": "Горная порода",
+      "description": "Твёрдый каменистый склон.",
+      "visual": { "color": "#777e83", "layer": "ground", "icon": "mountain" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 0.7 },
+        "Terrain": { "biome": "mountain", "fertility": 0.1, "moisture": 0.25 },
+        "WorldGeneration": { "biome": "mountain", "role": "ground", "weight": 1 }
+      }
+    },
+    {
+      "id": "snow_ground",
+      "type": "tile",
+      "name": "Снежный наст",
+      "description": "Морозная земля на высоте.",
+      "visual": { "color": "#c7d6d7", "layer": "ground", "icon": "snow" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 0.78 },
+        "Terrain": { "biome": "tundra", "fertility": 0.25, "moisture": 0.36 },
+        "WorldGeneration": { "biome": "tundra", "role": "ground", "weight": 1 }
+      }
+    },
+    {
+      "id": "ash_ground",
+      "type": "tile",
+      "name": "Пепельная земля",
+      "description": "Плодородие здесь почти исчезло.",
+      "visual": { "color": "#665957", "layer": "ground", "icon": "ash" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 0.9 },
+        "Terrain": { "biome": "volcanic", "fertility": 0.05, "moisture": 0.12 },
+        "WorldGeneration": { "biome": "volcanic", "role": "ground", "weight": 1 }
+      }
+    },
+    {
+      "id": "stone_floor",
+      "type": "tile",
+      "name": "Каменный пол",
+      "description": "Прочная плитка для общественных пространств.",
+      "visual": { "color": "#92999b", "layer": "ground", "icon": "stone-floor" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 1 },
+        "Terrain": { "biome": "built", "fertility": 0, "moisture": 0 },
+        "Buildable": { "placeMode": "tile", "cost": [{ "prototypeId": "stone_chunk", "count": 2 }], "range": 5 },
+        "WorldGeneration": { "role": "floor", "weight": 1 }
+      }
+    },
+    {
+      "id": "wood_floor",
+      "type": "tile",
+      "name": "Деревянный настил",
+      "description": "Тёплые доски для дома или мастерской.",
+      "visual": { "color": "#a87a4f", "layer": "ground", "icon": "wood-floor" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 1 },
+        "Terrain": { "biome": "built", "fertility": 0, "moisture": 0 },
+        "Buildable": { "placeMode": "tile", "cost": [{ "prototypeId": "wood_log", "count": 2 }], "range": 5 },
+        "WorldGeneration": { "role": "floor", "weight": 1 }
+      }
+    },
+    {
+      "id": "starter_paving",
+      "type": "tile",
+      "name": "Площадная брусчатка",
+      "description": "Каменная поверхность центральной площади.",
+      "visual": { "color": "#aeb2a6", "layer": "ground", "icon": "paving" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 1 },
+        "Terrain": { "biome": "built", "fertility": 0, "moisture": 0 },
+        "WorldGeneration": { "role": "ground", "tags": ["starter-plaza"], "weight": 1 }
+      }
+    },
+    {
+      "id": "farmland_tile",
+      "type": "tile",
+      "name": "Вспаханная земля",
+      "description": "Подготовлена для посадки и выращивания растений.",
+      "visual": { "color": "#78563d", "layer": "ground", "icon": "farmland" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 0.95 },
+        "Terrain": { "biome": "built", "fertility": 1, "moisture": 0.55 },
+        "Buildable": { "placeMode": "tile", "cost": [{ "prototypeId": "fiber_bundle", "count": 1 }], "range": 4, "requiredToolTag": "terraform" },
+        "WorldGeneration": { "role": "floor", "weight": 1 }
+      }
+    },
+    {
+      "id": "cave_floor",
+      "type": "tile",
+      "name": "Пещерный пол",
+      "description": "Холодное каменное основание под землёй.",
+      "visual": { "color": "#555b60", "layer": "ground", "icon": "cave-floor" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "movementMultiplier": 0.85 },
+        "Terrain": { "biome": "cave", "fertility": 0.03, "moisture": 0.35 },
+        "WorldGeneration": { "biome": "cave", "role": "ground", "weight": 1 }
+      }
+    }
+  ]
+}

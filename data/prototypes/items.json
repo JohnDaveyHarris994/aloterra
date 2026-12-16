@@ -1,0 +1,228 @@
+{
+  "prototypes": [
+    {
+      "id": "wood_log",
+      "type": "item",
+      "name": "Бревно",
+      "description": "Базовый строительный ресурс.",
+      "visual": { "color": "#9c7046", "layer": "item", "icon": "wood" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.14 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "wood" } }
+    },
+    {
+      "id": "stone_chunk",
+      "type": "item",
+      "name": "Камень",
+      "description": "Грубый каменный блок.",
+      "visual": { "color": "#888d91", "layer": "item", "icon": "stone" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.14 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "stone" }, "Throwable": { "speed": 9, "damage": 12, "lifetimeSeconds": 1.2 } }
+    },
+    {
+      "id": "fiber_bundle",
+      "type": "item",
+      "name": "Пучок волокна",
+      "description": "Гибкий растительный материал.",
+      "visual": { "color": "#a3a36b", "layer": "item", "icon": "fiber" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.12 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "fiber" } }
+    },
+    {
+      "id": "iron_ore",
+      "type": "item",
+      "name": "Железная руда",
+      "description": "Сырьё для выплавки металла.",
+      "visual": { "color": "#8d6c63", "layer": "item", "icon": "iron-ore" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.14 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "ore" } }
+    },
+    {
+      "id": "iron_ingot",
+      "type": "item",
+      "name": "Железный слиток",
+      "description": "Очищенный металл для инструментов и механизмов.",
+      "visual": { "color": "#b8a29a", "layer": "item", "icon": "iron-ingot" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.14 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "metal" } }
+    },
+    {
+      "id": "steel_plate",
+      "type": "item",
+      "name": "Стальная пластина",
+      "description": "Надёжная заготовка для дверей и электроники.",
+      "visual": { "color": "#a8b1b7", "layer": "item", "icon": "steel" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.14 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "metal" } }
+    },
+    {
+      "id": "coal",
+      "type": "item",
+      "name": "Уголь",
+      "description": "Топливо для плавки.",
+      "visual": { "color": "#3b3d42", "layer": "item", "icon": "coal" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.13 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "fuel" } }
+    },
+    {
+      "id": "glass_shard",
+      "type": "item",
+      "name": "Стеклянный осколок",
+      "description": "Перерабатывается в прозрачные панели.",
+      "visual": { "color": "#8ad1d2", "layer": "item", "icon": "glass" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.12 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "glass" } }
+    },
+    {
+      "id": "wire_spool",
+      "type": "item",
+      "name": "Катушка провода",
+      "description": "Материал для логических сетей и устройств.",
+      "visual": { "color": "#d28c4a", "layer": "item", "icon": "wire" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.12 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "electronics" } }
+    },
+    {
+      "id": "gear",
+      "type": "item",
+      "name": "Шестерня",
+      "description": "Механическая деталь для автоматизации.",
+      "visual": { "color": "#b2a286", "layer": "item", "icon": "gear" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.13 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "mechanism" } }
+    },
+    {
+      "id": "berry",
+      "type": "item",
+      "name": "Ягода",
+      "description": "Съедобный лесной плод.",
+      "visual": { "color": "#bd4766", "layer": "item", "icon": "berry" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.1 }, "Pickupable": {}, "Stackable": { "maxStack": 30 }, "Consumable": { "health": 4, "hunger": 12 } }
+    },
+    {
+      "id": "wild_seed",
+      "type": "item",
+      "name": "Дикие семена",
+      "description": "Можно посадить на плодородной земле.",
+      "visual": { "color": "#c9b963", "layer": "item", "icon": "seed" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.1 }, "Pickupable": {}, "Stackable": { "maxStack": 50 }, "Plantable": { "prototypeId": "farm_crop", "range": 2.5 } }
+    },
+    {
+      "id": "bread",
+      "type": "item",
+      "name": "Хлеб",
+      "description": "Питательный перекус.",
+      "visual": { "color": "#ca9558", "layer": "item", "icon": "bread" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.13 }, "Pickupable": {}, "Stackable": { "maxStack": 20 }, "Consumable": { "health": 10, "hunger": 35 } }
+    },
+    {
+      "id": "stone_pickaxe",
+      "type": "item",
+      "name": "Каменная кирка",
+      "description": "Инструмент для добычи камня и руды.",
+      "visual": { "color": "#8f8b78", "layer": "item", "icon": "pickaxe" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.17 }, "Pickupable": {}, "Stackable": { "maxStack": 1 }, "Tool": { "tags": ["mining"], "power": 2.5, "range": 2.6, "durability": 180 } }
+    },
+    {
+      "id": "iron_pickaxe",
+      "type": "item",
+      "name": "Железная кирка",
+      "description": "Быстро добывает прочные ресурсы.",
+      "visual": { "color": "#b2a29b", "layer": "item", "icon": "iron-pickaxe" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.17 }, "Pickupable": {}, "Stackable": { "maxStack": 1 }, "Tool": { "tags": ["mining"], "power": 5, "range": 2.8, "durability": 450 } }
+    },
+    {
+      "id": "wood_axe",
+      "type": "item",
+      "name": "Деревянный топор",
+      "description": "Инструмент для сбора древесины.",
+      "visual": { "color": "#9c7046", "layer": "item", "icon": "axe" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.17 }, "Pickupable": {}, "Stackable": { "maxStack": 1 }, "Tool": { "tags": ["woodcutting"], "power": 2.2, "range": 2.6, "durability": 140 } }
+    },
+    {
+      "id": "wooden_hoe",
+      "type": "item",
+      "name": "Деревянная мотыга",
+      "description": "Инструмент для обработки плодородной земли.",
+      "visual": { "color": "#92714f", "layer": "item", "icon": "hoe" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.17 }, "Pickupable": {}, "Stackable": { "maxStack": 1 }, "Tool": { "tags": ["terraform"], "power": 1, "range": 2.5, "durability": 100 } }
+    },
+    {
+      "id": "building_hammer",
+      "type": "item",
+      "name": "Строительный молоток",
+      "description": "Позволяет размещать конструкции по рецептам их Buildable-компонента.",
+      "visual": { "color": "#b48a5a", "layer": "item", "icon": "hammer" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.17 }, "Pickupable": {}, "Stackable": { "maxStack": 1 }, "Tool": { "tags": ["build"], "power": 1, "range": 5, "durability": 300 } }
+    },
+    {
+      "id": "wrench",
+      "type": "item",
+      "name": "Гаечный ключ",
+      "description": "Для ремонта, настройки и соединения логических портов.",
+      "visual": { "color": "#9aa2a7", "layer": "item", "icon": "wrench" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.17 }, "Pickupable": {}, "Stackable": { "maxStack": 1 }, "Tool": { "tags": ["repair", "logic-link"], "power": 1.4, "range": 6, "durability": 260 } }
+    },
+    {
+      "id": "logic_multitool",
+      "type": "item",
+      "name": "Мультитул логики",
+      "description": "Соединяет выходы и входы устройств на расстоянии.",
+      "visual": { "color": "#55a7a0", "layer": "item", "icon": "multitool" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.16 }, "Pickupable": {}, "Stackable": { "maxStack": 1 }, "Tool": { "tags": ["logic-link", "repair"], "power": 1, "range": 8, "durability": 500 } }
+    },
+    {
+      "id": "wooden_sword",
+      "type": "item",
+      "name": "Деревянный меч",
+      "description": "Простое средство самообороны; PvP зависит от настроек мира.",
+      "visual": { "color": "#a87a4f", "layer": "item", "icon": "sword" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.17 }, "Pickupable": {}, "Stackable": { "maxStack": 1 }, "Weapon": { "damage": 14, "range": 2.6, "knockback": 1.1, "durability": 120 } }
+    },
+    {
+      "id": "spear",
+      "type": "item",
+      "name": "Копьё",
+      "description": "Длинное оружие с увеличенной дистанцией удара.",
+      "visual": { "color": "#99724e", "layer": "item", "icon": "spear" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.17 }, "Pickupable": {}, "Stackable": { "maxStack": 1 }, "Weapon": { "damage": 22, "range": 3.4, "knockback": 2.2, "durability": 160 } }
+    },
+    {
+      "id": "torch",
+      "type": "item",
+      "name": "Факел",
+      "description": "Переносной источник тёплого света.",
+      "visual": { "color": "#f1a35e", "layer": "item", "icon": "torch" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.13 }, "Pickupable": {}, "Stackable": { "maxStack": 10 }, "LightEmitter": { "enabled": true, "color": "#ffad64", "range": 6, "intensity": 0.72, "flicker": 0.1 } }
+    },
+    {
+      "id": "stone_shard",
+      "type": "item",
+      "name": "Каменный осколок",
+      "description": "Лёгкий метательный снаряд.",
+      "visual": { "color": "#a0a2a1", "layer": "item", "icon": "shard" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.1 }, "Pickupable": {}, "Stackable": { "maxStack": 20 }, "Throwable": { "speed": 13, "damage": 18, "lifetimeSeconds": 1.1 } }
+    },
+    {
+      "id": "wood_plank",
+      "type": "item",
+      "name": "Доска",
+      "description": "Обработанная древесина для сборки инструментов.",
+      "visual": { "color": "#b3875c", "layer": "item", "icon": "plank" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.13 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "wood" } }
+    },
+    {
+      "id": "fiber_rope",
+      "type": "item",
+      "name": "Верёвка",
+      "description": "Скрученные прочные волокна.",
+      "visual": { "color": "#b7a86c", "layer": "item", "icon": "rope" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.12 }, "Pickupable": {}, "Stackable": { "maxStack": 50 }, "Resource": { "category": "fiber" } }
+    },
+    {
+      "id": "sand_pile",
+      "type": "item",
+      "name": "Горсть песка",
+      "description": "Сырьё для стекольного производства.",
+      "visual": { "color": "#d8c187", "layer": "item", "icon": "sand-pile" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.12 }, "Pickupable": {}, "Stackable": { "maxStack": 99 }, "Resource": { "category": "sand" } }
+    },
+    {
+      "id": "wall_kit",
+      "type": "item",
+      "name": "Набор деревянной стены",
+      "description": "Заготовка, из которой можно быстро поставить стену.",
+      "visual": { "color": "#a67d52", "layer": "item", "icon": "wall-kit" },
+      "components": { "Physics": { "solid": false, "opaque": false, "radius": 0.15 }, "Pickupable": {}, "Stackable": { "maxStack": 20 }, "Placeable": { "prototypeId": "wooden_wall", "range": 5 } }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "prototypes": [
+    {
+      "id": "player_avatar",
+      "type": "entity",
+      "name": "Исследователь",
+      "description": "Игровой персонаж с серверным инвентарём и состоянием здоровья.",
+      "visual": { "color": "#66b6e3", "layer": "actor", "icon": "player" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "radius": 0.28 },
+        "Movement": { "speed": 4.4, "sprintMultiplier": 1.35 },
+        "Health": { "max": 100, "current": 100, "invulnerableSeconds": 1.5 },
+        "Hunger": { "max": 100, "current": 100, "drainPerMinute": 1.5 },
+        "Inventory": { "capacity": 24, "hotbarSlots": 9, "selected": 0, "slots": [] },
+        "Crafting": { "queue": [] },
+        "Player": { "nickname": "", "connected": false },
+        "Appearance": { "color": "#66b6e3", "style": "wanderer" }
+      }
+    },
+    {
+      "id": "oak_tree",
+      "type": "entity",
+      "name": "Дуб",
+      "description": "Крепкое дерево, из которого можно добыть древесину.",
+      "visual": { "color": "#477749", "layer": "actor", "icon": "oak-tree", "scale": 1.25 },
+      "components": {
+        "Physics": { "solid": true, "opaque": true, "radius": 0.42 },
+        "Destructible": { "maxHp": 90, "weaknesses": { "woodcutting": 2.5 }, "drops": [{ "prototypeId": "wood_log", "count": 4 }, { "prototypeId": "fiber_bundle", "count": 1 }] },
+        "Harvestable": { "drops": [{ "prototypeId": "wood_log", "count": 2 }], "cooldownSeconds": 0, "maxHarvests": 1 },
+        "Interactable": { "action": "harvest", "range": 2.8 },
+        "WorldGenerationSpawn": { "biomes": ["forest", "grassland"], "chance": 0.024, "minSpacing": 2.3, "maxPerWorld": 170, "minDistanceFromSpawn": 8 }
+      }
+    },
+    {
+      "id": "berry_bush",
+      "type": "entity",
+      "name": "Ягодный куст",
+      "description": "Плодовый куст; урожай восстанавливается со временем.",
+      "visual": { "color": "#5d9652", "layer": "actor", "icon": "berry-bush", "scale": 0.85 },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "radius": 0.25 },
+        "Harvestable": { "drops": [{ "prototypeId": "berry", "count": 2 }, { "prototypeId": "wild_seed", "count": 1, "chance": 0.2 }], "cooldownSeconds": 45, "maxHarvests": 1, "remaining": 1 },
+        "Growth": { "stage": 2, "maxStage": 3, "secondsPerStage": 45, "nextGrowthAt": 0 },
+        "Interactable": { "action": "harvest", "range": 2.8 },
+        "WorldGenerationSpawn": { "biomes": ["forest", "grassland"], "chance": 0.016, "minSpacing": 2, "maxPerWorld": 110, "minDistanceFromSpawn": 7 }
+      }
+    },
+    {
+      "id": "iron_ore_vein",
+      "type": "entity",
+      "name": "Железная жила",
+      "description": "Рудный выход, добываемый инструментом с меткой mining.",
+      "visual": { "color": "#826e67", "layer": "actor", "icon": "ore-vein", "scale": 1.05 },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "radius": 0.36 },
+        "Destructible": { "maxHp": 120, "weaknesses": { "mining": 2.8 }, "drops": [{ "prototypeId": "iron_ore", "count": 5 }, { "prototypeId": "stone_chunk", "count": 2 }] },
+        "WorldGenerationSpawn": { "biomes": ["mountain", "grassland"], "chance": 0.007, "minSpacing": 4.5, "maxPerWorld": 45, "minDistanceFromSpawn": 11 }
+      }
+    },
+    {
+      "id": "crystal_cluster",
+      "type": "entity",
+      "name": "Кристальный кластер",
+      "description": "Редкий светящийся ресурс, заметный в сумерках.",
+      "visual": { "color": "#8e7cce", "layer": "actor", "icon": "crystal", "scale": 0.9 },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "radius": 0.31 },
+        "LightEmitter": { "enabled": true, "color": "#9d8bff", "range": 3.5, "intensity": 0.34 },
+        "Destructible": { "maxHp": 75, "weaknesses": { "mining": 2 }, "drops": [{ "prototypeId": "glass_shard", "count": 4 }, { "prototypeId": "gear", "count": 1, "chance": 0.25 }] },
+        "WorldGenerationSpawn": { "biomes": ["mountain", "cave"], "chance": 0.003, "minSpacing": 6, "maxPerWorld": 20, "minDistanceFromSpawn": 13 }
+      }
+    },
+    {
+      "id": "wildflower",
+      "type": "entity",
+      "name": "Дикий цветок",
+      "description": "Небольшое растение, оживляющее луг.",
+      "visual": { "color": "#d17ca0", "layer": "actor", "icon": "flower", "scale": 0.52 },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "radius": 0.12 },
+        "Harvestable": { "drops": [{ "prototypeId": "fiber_bundle", "count": 1 }], "cooldownSeconds": 0, "maxHarvests": 1 },
+        "Interactable": { "action": "harvest", "range": 2.8 },
+        "WorldGenerationSpawn": { "biomes": ["grassland", "forest"], "chance": 0.02, "minSpacing": 1.2, "maxPerWorld": 190, "minDistanceFromSpawn": 6 }
+      }
+    },
+    {
+      "id": "farm_crop",
+      "type": "entity",
+      "name": "Посев",
+      "description": "Растение, которое можно вырастить и собрать на плодородной земле.",
+      "visual": { "color": "#82a95d", "layer": "actor", "icon": "crop-stage-1", "scale": 0.7 },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "radius": 0.16 },
+        "Growth": { "stage": 0, "maxStage": 4, "secondsPerStage": 18, "nextGrowthAt": 0 },
+        "Harvestable": { "drops": [{ "prototypeId": "wild_seed", "count": 2 }, { "prototypeId": "berry", "count": 1, "chance": 0.7 }], "cooldownSeconds": 0, "maxHarvests": 1, "requiresMature": true },
+        "Interactable": { "action": "harvest", "range": 2.5 },
+        "Plant": { "requiresFertility": 0.45, "requiresMoisture": 0.15 }
+      }
+    },
+    {
+      "id": "rabbit",
+      "type": "entity",
+      "name": "Кролик",
+      "description": "Пугливое дикое животное, которое бродит по окрестностям.",
+      "visual": { "color": "#c7b8a5", "layer": "actor", "icon": "rabbit", "scale": 0.55 },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "radius": 0.22 },
+        "Movement": { "speed": 2.2 },
+        "Health": { "max": 28, "current": 28 },
+        "Destructible": { "maxHp": 28, "weaknesses": { "woodcutting": 1.2, "mining": 0.8 }, "drops": [{ "prototypeId": "fiber_bundle", "count": 1 }, { "prototypeId": "berry", "count": 1, "chance": 0.35 }] },
+        "Wanderer": { "radius": 8, "intervalSeconds": 2.5, "nextChangeAt": 0 },
+        "WorldGenerationSpawn": { "biomes": ["grassland", "forest"], "chance": 0.003, "minSpacing": 6, "maxPerWorld": 18, "minDistanceFromSpawn": 8 }
+      }
+    },
+    {
+      "id": "beehive",
+      "type": "entity",
+      "name": "Дикий улей",
+      "description": "Ресурсная точка в лесу; потревоженный улей опасен.",
+      "visual": { "color": "#be9a48", "layer": "actor", "icon": "beehive", "scale": 0.75 },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "radius": 0.26 },
+        "Destructible": { "maxHp": 45, "drops": [{ "prototypeId": "berry", "count": 3 }, { "prototypeId": "fiber_bundle", "count": 2 }] },
+        "WorldGenerationSpawn": { "biomes": ["forest"], "chance": 0.004, "minSpacing": 5, "maxPerWorld": 22, "minDistanceFromSpawn": 10 }
+      }
+    },
+    {
+      "id": "coal_vein",
+      "type": "entity",
+      "name": "Угольный пласт",
+      "description": "Тёмная жила топлива, чаще встречается в горах.",
+      "visual": { "color": "#41434a", "layer": "actor", "icon": "coal-vein", "scale": 0.92 },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "radius": 0.34 },
+        "Destructible": { "maxHp": 95, "weaknesses": { "mining": 2.4 }, "drops": [{ "prototypeId": "coal", "count": 4 }, { "prototypeId": "stone_chunk", "count": 1 }] },
+        "WorldGenerationSpawn": { "biomes": ["mountain", "desert"], "chance": 0.006, "minSpacing": 4, "maxPerWorld": 40, "minDistanceFromSpawn": 10 }
+      }
+    },
+    {
+      "id": "sand_drift",
+      "type": "entity",
+      "name": "Песчаная дюна",
+      "description": "Небольшой рыхлый нанос, который можно собрать.",
+      "visual": { "color": "#d2b978", "layer": "actor", "icon": "sand-drift", "scale": 0.72 },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "radius": 0.23 },
+        "Destructible": { "maxHp": 12, "drops": [{ "prototypeId": "sand_pile", "count": 3 }] },
+        "WorldGenerationSpawn": { "biomes": ["desert", "shore"], "chance": 0.012, "minSpacing": 2.5, "maxPerWorld": 90, "minDistanceFromSpawn": 8 }
+      }
+    }
+  ]
+}
