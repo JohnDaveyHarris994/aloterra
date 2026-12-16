@@ -1,0 +1,325 @@
+{
+  "prototypes": [
+    {
+      "id": "wooden_wall",
+      "type": "structure",
+      "name": "Деревянная стена",
+      "description": "Быстрая укрывающая конструкция.",
+      "visual": { "color": "#8c633f", "layer": "structure", "icon": "wood-wall" },
+      "components": {
+        "Physics": { "solid": true, "opaque": true, "width": 0.92, "height": 0.92 },
+        "Destructible": { "maxHp": 90, "drops": [{ "prototypeId": "wood_log", "count": 2 }] },
+        "Buildable": { "cost": [{ "prototypeId": "wood_log", "count": 4 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "stone_wall",
+      "type": "structure",
+      "name": "Каменная стена",
+      "description": "Надёжная и долговечная преграда.",
+      "visual": { "color": "#777d80", "layer": "structure", "icon": "stone-wall" },
+      "components": {
+        "Physics": { "solid": true, "opaque": true, "width": 0.96, "height": 0.96 },
+        "Destructible": { "maxHp": 260, "drops": [{ "prototypeId": "stone_chunk", "count": 3 }] },
+        "Buildable": { "cost": [{ "prototypeId": "stone_chunk", "count": 6 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "glass_window",
+      "type": "structure",
+      "name": "Стеклянное окно",
+      "description": "Пропускает свет и обзор, но остаётся твёрдой преградой.",
+      "visual": { "color": "#8ad1d2", "opacity": 0.48, "layer": "structure", "icon": "window" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.94, "height": 0.94 },
+        "Destructible": { "maxHp": 75, "drops": [{ "prototypeId": "glass_shard", "count": 2 }] },
+        "Buildable": { "cost": [{ "prototypeId": "glass_shard", "count": 5 }, { "prototypeId": "wood_log", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "airlock_door",
+      "type": "structure",
+      "name": "Шлюзовая дверь",
+      "description": "Дверь с ручным управлением и портом логики.",
+      "visual": { "color": "#4a5568", "layer": "structure", "icon": "door" },
+      "components": {
+        "Physics": { "solid": true, "opaque": true, "width": 0.88, "height": 0.94 },
+        "Destructible": { "maxHp": 160, "drops": [{ "prototypeId": "steel_plate", "count": 2 }] },
+        "Door": { "open": false, "locked": false, "lockable": true, "openColor": "#91b69a" },
+        "Interactable": { "action": "toggle_door", "range": 2.8 },
+        "LogicReceiver": { "port": "toggle", "action": "toggle_door", "inputs": [], "input": false, "previousInput": false },
+        "AccessControl": { "lockable": true, "locked": false },
+        "CodeLock": { "enabled": true, "codeHash": "", "salt": "", "ownerId": "", "locked": false },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 4 }, { "prototypeId": "gear", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "wooden_chest",
+      "type": "structure",
+      "name": "Деревянный сундук",
+      "description": "Общий контейнер на 24 ячейки.",
+      "visual": { "color": "#9a6f43", "layer": "structure", "icon": "chest" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.8, "height": 0.8 },
+        "Destructible": { "maxHp": 100, "drops": [{ "prototypeId": "wood_log", "count": 3 }] },
+        "Container": { "capacity": 24, "slots": [], "locked": false },
+        "Interactable": { "action": "open_container", "range": 2.8 },
+        "AccessControl": { "lockable": true, "locked": false },
+        "CodeLock": { "enabled": true, "codeHash": "", "salt": "", "ownerId": "", "locked": false },
+        "Buildable": { "cost": [{ "prototypeId": "wood_log", "count": 5 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "workbench",
+      "type": "structure",
+      "name": "Верстак",
+      "description": "Позволяет собирать сложные конструкции и инструменты.",
+      "visual": { "color": "#946b43", "layer": "structure", "icon": "workbench" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.9, "height": 0.76 },
+        "CraftStation": { "tags": ["woodworking", "assembly"] },
+        "Interactable": { "action": "open_crafting", "range": 3 },
+        "Destructible": { "maxHp": 125, "drops": [{ "prototypeId": "wood_log", "count": 3 }] },
+        "Buildable": { "cost": [{ "prototypeId": "wood_log", "count": 8 }, { "prototypeId": "fiber_bundle", "count": 2 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "furnace",
+      "type": "structure",
+      "name": "Плавильная печь",
+      "description": "Рабочее место для обжига и плавки.",
+      "visual": { "color": "#656266", "layer": "structure", "icon": "furnace" },
+      "components": {
+        "Physics": { "solid": true, "opaque": true, "width": 0.9, "height": 0.9 },
+        "CraftStation": { "tags": ["smelting"] },
+        "LightEmitter": { "enabled": false, "color": "#ff8b42", "range": 4, "intensity": 0.65 },
+        "Switch": { "enabled": false },
+        "Interactable": { "action": "toggle_light", "range": 2.8 },
+        "Destructible": { "maxHp": 210, "drops": [{ "prototypeId": "stone_chunk", "count": 4 }] },
+        "Buildable": { "cost": [{ "prototypeId": "stone_chunk", "count": 10 }, { "prototypeId": "coal", "count": 4 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "campfire",
+      "type": "structure",
+      "name": "Костёр",
+      "description": "Тёплый источник света для лагеря и ночных встреч.",
+      "visual": { "color": "#e57838", "layer": "structure", "icon": "campfire" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "radius": 0.28 },
+        "LightEmitter": { "enabled": true, "color": "#ff9b51", "range": 7, "intensity": 0.85, "flicker": 0.08 },
+        "Switch": { "enabled": true },
+        "Interactable": { "action": "toggle_light", "range": 2.8 },
+        "Destructible": { "maxHp": 55, "drops": [{ "prototypeId": "wood_log", "count": 1 }] },
+        "Buildable": { "cost": [{ "prototypeId": "wood_log", "count": 4 }, { "prototypeId": "stone_chunk", "count": 2 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "street_lamp",
+      "type": "structure",
+      "name": "Уличный фонарь",
+      "description": "Переключаемый фонарь с входом для логических сигналов.",
+      "visual": { "color": "#d7d6ad", "layer": "structure", "icon": "lamp" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.36, "height": 0.36 },
+        "LightEmitter": { "enabled": false, "color": "#ffe7a1", "range": 9, "intensity": 1 },
+        "Switch": { "enabled": false },
+        "Interactable": { "action": "toggle_light", "range": 2.8 },
+        "LogicReceiver": { "port": "power", "action": "set_light", "inputs": [], "input": false, "previousInput": false },
+        "Destructible": { "maxHp": 80, "drops": [{ "prototypeId": "steel_plate", "count": 1 }, { "prototypeId": "wire_spool", "count": 1 }] },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 2 }, { "prototypeId": "glass_shard", "count": 2 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "wooden_sign",
+      "type": "structure",
+      "name": "Табличка",
+      "description": "Редактируемая вывеска или объявление.",
+      "visual": { "color": "#c8a273", "layer": "structure", "icon": "sign" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "radius": 0.2 },
+        "Sign": { "text": "", "maxLength": 280, "editable": true },
+        "Interactable": { "action": "read_sign", "range": 3 },
+        "Destructible": { "maxHp": 40, "drops": [{ "prototypeId": "wood_log", "count": 1 }] },
+        "Buildable": { "cost": [{ "prototypeId": "wood_log", "count": 2 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "terminal",
+      "type": "structure",
+      "name": "Терминал",
+      "description": "Экран для длинных заметок, цен и правил зоны.",
+      "visual": { "color": "#4b6775", "layer": "structure", "icon": "terminal" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.58, "height": 0.74 },
+        "Sign": { "text": "", "maxLength": 1000, "editable": true },
+        "Terminal": { "channels": ["notice", "market", "rules"] },
+        "Interactable": { "action": "read_sign", "range": 3 },
+        "LogicReceiver": { "port": "refresh", "action": "terminal_refresh", "inputs": [], "input": false, "previousInput": false },
+        "Destructible": { "maxHp": 90, "drops": [{ "prototypeId": "steel_plate", "count": 1 }, { "prototypeId": "wire_spool", "count": 1 }] },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 2 }, { "prototypeId": "glass_shard", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "signal_button",
+      "type": "structure",
+      "name": "Сигнальная кнопка",
+      "description": "Посылает короткий импульс подключённым механизмам.",
+      "visual": { "color": "#b84f4f", "layer": "structure", "icon": "button" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.36, "height": 0.36 },
+        "LogicSender": { "port": "out", "signal": false, "mode": "pulse", "pulseSeconds": 0.35, "targets": [] },
+        "Interactable": { "action": "pulse_signal", "range": 2.8 },
+        "Destructible": { "maxHp": 45, "drops": [{ "prototypeId": "wire_spool", "count": 1 }] },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 1 }, { "prototypeId": "wire_spool", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "logic_lever",
+      "type": "structure",
+      "name": "Рычаг",
+      "description": "Фиксирует состояние и передаёт его по логической сети.",
+      "visual": { "color": "#9c825d", "layer": "structure", "icon": "lever" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.4, "height": 0.46 },
+        "Switch": { "enabled": false },
+        "LogicSender": { "port": "out", "signal": false, "mode": "level", "targets": [] },
+        "Interactable": { "action": "toggle_switch", "range": 2.8 },
+        "Destructible": { "maxHp": 50, "drops": [{ "prototypeId": "iron_ingot", "count": 1 }] },
+        "Buildable": { "cost": [{ "prototypeId": "wood_log", "count": 1 }, { "prototypeId": "iron_ingot", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "pressure_plate",
+      "type": "structure",
+      "name": "Нажимная плита",
+      "description": "Передаёт сигнал, пока на ней находится физическая сущность.",
+      "visual": { "color": "#777b80", "layer": "structure", "icon": "pressure-plate" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "radius": 0.38 },
+        "Trigger": { "mode": "presence", "radius": 0.62, "includePlayers": true, "includeEntities": true },
+        "LogicSender": { "port": "out", "signal": false, "mode": "level", "targets": [] },
+        "Destructible": { "maxHp": 60, "drops": [{ "prototypeId": "steel_plate", "count": 1 }] },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 2 }, { "prototypeId": "wire_spool", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "logic_and_gate",
+      "type": "structure",
+      "name": "Вентиль AND",
+      "description": "Выдаёт сигнал, только когда активны все подключённые входы.",
+      "visual": { "color": "#658b9a", "layer": "structure", "icon": "gate-and" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.54, "height": 0.45 },
+        "LogicGate": { "kind": "and", "inputs": [], "output": false },
+        "LogicSender": { "port": "out", "signal": false, "mode": "level", "targets": [] },
+        "Destructible": { "maxHp": 65, "drops": [{ "prototypeId": "wire_spool", "count": 2 }] },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 1 }, { "prototypeId": "gear", "count": 1 }, { "prototypeId": "wire_spool", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "logic_or_gate",
+      "type": "structure",
+      "name": "Вентиль OR",
+      "description": "Выдаёт сигнал, когда активен хотя бы один вход.",
+      "visual": { "color": "#658b9a", "layer": "structure", "icon": "gate-or" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.54, "height": 0.45 },
+        "LogicGate": { "kind": "or", "inputs": [], "output": false },
+        "LogicSender": { "port": "out", "signal": false, "mode": "level", "targets": [] },
+        "Destructible": { "maxHp": 65, "drops": [{ "prototypeId": "wire_spool", "count": 2 }] },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 1 }, { "prototypeId": "gear", "count": 1 }, { "prototypeId": "wire_spool", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "logic_not_gate",
+      "type": "structure",
+      "name": "Инвертор NOT",
+      "description": "Инвертирует состояние подключённого входа.",
+      "visual": { "color": "#658b9a", "layer": "structure", "icon": "gate-not" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.54, "height": 0.45 },
+        "LogicGate": { "kind": "not", "inputs": [], "output": true },
+        "LogicSender": { "port": "out", "signal": true, "mode": "level", "targets": [] },
+        "Destructible": { "maxHp": 65, "drops": [{ "prototypeId": "wire_spool", "count": 2 }] },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 1 }, { "prototypeId": "gear", "count": 1 }, { "prototypeId": "wire_spool", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "logic_timer",
+      "type": "structure",
+      "name": "Таймер-сигнализатор",
+      "description": "Периодически меняет выходной сигнал; период можно настраивать.",
+      "visual": { "color": "#7668a0", "layer": "structure", "icon": "timer" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.48, "height": 0.48 },
+        "Timer": { "enabled": false, "intervalSeconds": 2, "nextTick": 0 },
+        "LogicSender": { "port": "out", "signal": false, "mode": "level", "targets": [] },
+        "Interactable": { "action": "toggle_timer", "range": 2.8 },
+        "Destructible": { "maxHp": 55, "drops": [{ "prototypeId": "gear", "count": 1 }, { "prototypeId": "wire_spool", "count": 1 }] },
+        "Buildable": { "cost": [{ "prototypeId": "gear", "count": 2 }, { "prototypeId": "wire_spool", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "spike_trap",
+      "type": "structure",
+      "name": "Шипастая ловушка",
+      "description": "Логический вход активирует ловушку для существ рядом.",
+      "visual": { "color": "#7c6a5a", "layer": "structure", "icon": "spikes" },
+      "components": {
+        "Physics": { "solid": false, "opaque": false, "radius": 0.35 },
+        "LogicReceiver": { "port": "trigger", "action": "trigger_trap", "inputs": [], "input": false, "previousInput": false },
+        "Trap": { "armed": true, "damage": 35, "radius": 1.4, "cooldownSeconds": 1.5, "nextTriggerAt": 0 },
+        "Destructible": { "maxHp": 80, "drops": [{ "prototypeId": "steel_plate", "count": 2 }] },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 3 }, { "prototypeId": "gear", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "signal_relay",
+      "type": "structure",
+      "name": "Сигнальный ретранслятор",
+      "description": "Повторяет логический вход на собственный выход.",
+      "visual": { "color": "#4b8292", "layer": "structure", "icon": "relay" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.44, "height": 0.44 },
+        "LogicReceiver": { "port": "in", "action": "relay_signal", "inputs": [], "input": false, "previousInput": false },
+        "LogicSender": { "port": "out", "signal": false, "mode": "level", "targets": [] },
+        "Destructible": { "maxHp": 60, "drops": [{ "prototypeId": "wire_spool", "count": 2 }] },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 1 }, { "prototypeId": "wire_spool", "count": 2 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "storage_barrel",
+      "type": "structure",
+      "name": "Складская бочка",
+      "description": "Небольшое хранилище для общего рынка.",
+      "visual": { "color": "#7b654a", "layer": "structure", "icon": "barrel" },
+      "components": {
+        "Physics": { "solid": true, "opaque": false, "width": 0.68, "height": 0.68 },
+        "Container": { "capacity": 12, "slots": [], "locked": false },
+        "Interactable": { "action": "open_container", "range": 2.8 },
+        "AccessControl": { "lockable": true, "locked": false },
+        "CodeLock": { "enabled": true, "codeHash": "", "salt": "", "ownerId": "", "locked": false },
+        "Destructible": { "maxHp": 70, "drops": [{ "prototypeId": "wood_log", "count": 2 }] },
+        "Buildable": { "cost": [{ "prototypeId": "wood_log", "count": 4 }], "range": 5, "requiredToolTag": "build" }
+      }
+    },
+    {
+      "id": "keypad_door",
+      "type": "structure",
+      "name": "Кодовая дверь",
+      "description": "Прочная дверь с программируемым цифровым замком и логическим входом.",
+      "visual": { "color": "#536c78", "layer": "structure", "icon": "keypad-door" },
+      "components": {
+        "Physics": { "solid": true, "opaque": true, "width": 0.9, "height": 0.94 },
+        "Door": { "open": false, "locked": false, "lockable": true, "openColor": "#91b69a" },
+        "AccessControl": { "lockable": true, "locked": false },
+        "CodeLock": { "enabled": true, "codeHash": "", "salt": "", "ownerId": "", "locked": false },
+        "Interactable": { "action": "toggle_door", "range": 2.8 },
+        "LogicReceiver": { "port": "toggle", "action": "toggle_door", "inputs": [], "input": false, "previousInput": false },
+        "Destructible": { "maxHp": 190, "drops": [{ "prototypeId": "steel_plate", "count": 3 }] },
+        "Buildable": { "cost": [{ "prototypeId": "steel_plate", "count": 5 }, { "prototypeId": "gear", "count": 2 }, { "prototypeId": "wire_spool", "count": 1 }], "range": 5, "requiredToolTag": "build" }
+      }
+    }
+  ]
+}

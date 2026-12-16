@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "world": {
+    "width": 96,
+    "height": 96,
+    "dayLengthSeconds": 900,
+    "autosaveSeconds": 120,
+    "spawnProtectionRadius": 7
+  },
+  "terrain": {
+    "elevationScale": 22,
+    "detailScale": 8,
+    "moistureScale": 17,
+    "edgeWaterStrength": 0.24
+  },
+  "weather": {
+    "states": [
+      { "id": "clear", "weight": 0.62, "durationSeconds": 240, "growthMultiplier": 1, "moistureBonus": false },
+      { "id": "rain", "weight": 0.23, "durationSeconds": 150, "growthMultiplier": 0.8, "moistureBonus": true },
+      { "id": "fog", "weight": 0.1, "durationSeconds": 120, "growthMultiplier": 0.9, "moistureBonus": true },
+      { "id": "storm", "weight": 0.05, "durationSeconds": 90, "growthMultiplier": 0.75, "moistureBonus": true }
+    ]
+  },
+  "biomes": [
+    { "id": "deep_water", "when": { "elevation": { "max": 0.17 } } },
+    { "id": "shore", "when": { "elevation": { "min": 0.17, "max": 0.23 } } },
+    { "id": "mountain", "when": { "elevation": { "min": 0.62 } } },
+    { "id": "desert", "when": { "elevation": { "min": 0.23, "max": 0.81 }, "moisture": { "max": 0.27 } } },
+    { "id": "forest", "when": { "elevation": { "min": 0.23, "max": 0.81 }, "moisture": { "min": 0.68 } } },
+    { "id": "grassland", "when": {} }
+  ],
+  "plaza": {
+    "radius": 5,
+    "tileTag": "starter-plaza"
+  },
+  "ruins": [
+    {
+      "dx": 17,
+      "dy": 11,
+      "structures": [
+        { "prototypeId": "stone_wall", "dx": 0, "dy": 0, "components": { "Destructible": { "currentHp": 42 } } },
+        { "prototypeId": "wooden_wall", "dx": 1, "dy": 0, "components": { "Destructible": { "currentHp": 18 } } },
+        { "prototypeId": "glass_window", "dx": 1, "dy": 1, "components": { "Destructible": { "currentHp": 12 } } },
+        { "prototypeId": "wooden_sign", "dx": -1, "dy": 1, "components": { "Sign": { "text": "Старые руины. Здесь можно испытать механизмы и собрать остатки материалов." } } },
+        { "prototypeId": "logic_lever", "dx": 0, "dy": 2 }
+      ]
+    }
+  ],
+  "starterStructures": [
+    { "prototypeId": "wooden_sign", "dx": 0, "dy": -3, "components": { "Sign": { "text": "ALOTERRA — общая площадь. Стройте, исследуйте и создавайте свои правила." } } },
+    { "prototypeId": "workbench", "dx": 2, "dy": 0 },
+    { "prototypeId": "wooden_chest", "dx": -2, "dy": 0 },
+    { "prototypeId": "campfire", "dx": 0, "dy": 2 }
+  ],
+  "starterItems": [
+    { "prototypeId": "stone_pickaxe", "count": 1 },
+    { "prototypeId": "building_hammer", "count": 1 },
+    { "prototypeId": "logic_multitool", "count": 1 },
+    { "prototypeId": "wood_log", "count": 8 },
+    { "prototypeId": "stone_chunk", "count": 6 },
+    { "prototypeId": "berry", "count": 4 }
+  ]
+}

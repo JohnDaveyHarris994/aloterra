@@ -1,0 +1,140 @@
+{
+  "prototypes": [
+    {
+      "id": "recipe_wood_planks",
+      "type": "recipe",
+      "name": "Доски",
+      "description": "Распилить древесину на удобные заготовки.",
+      "visual": { "color": "#a87a4f", "icon": "wood-floor" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "wood_log", "count": 1 }], "outputs": [{ "prototypeId": "wood_plank", "count": 4 }], "stationTags": ["woodworking"], "craftSeconds": 1.2 } }
+    },
+    {
+      "id": "recipe_rope",
+      "type": "recipe",
+      "name": "Верёвка",
+      "description": "Скрутить растительное волокно в прочную верёвку.",
+      "visual": { "color": "#b7a86c", "icon": "fiber" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "fiber_bundle", "count": 3 }], "outputs": [{ "prototypeId": "fiber_rope", "count": 1 }], "stationTags": [], "craftSeconds": 1 } }
+    },
+    {
+      "id": "recipe_building_hammer",
+      "type": "recipe",
+      "name": "Строительный молоток",
+      "description": "Собрать базовый инструмент строителя.",
+      "visual": { "color": "#b48a5a", "icon": "hammer" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "wood_plank", "count": 3 }, { "prototypeId": "stone_chunk", "count": 1 }], "outputs": [{ "prototypeId": "building_hammer", "count": 1 }], "stationTags": ["woodworking"], "craftSeconds": 2 } }
+    },
+    {
+      "id": "recipe_stone_pickaxe",
+      "type": "recipe",
+      "name": "Каменная кирка",
+      "description": "Инструмент для добычи полезных ископаемых.",
+      "visual": { "color": "#8f8b78", "icon": "pickaxe" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "wood_plank", "count": 2 }, { "prototypeId": "stone_chunk", "count": 3 }, { "prototypeId": "fiber_rope", "count": 1 }], "outputs": [{ "prototypeId": "stone_pickaxe", "count": 1 }], "stationTags": ["woodworking"], "craftSeconds": 3 } }
+    },
+    {
+      "id": "recipe_iron_ingot",
+      "type": "recipe",
+      "name": "Железный слиток",
+      "description": "Выплавить руду в печи.",
+      "visual": { "color": "#b8a29a", "icon": "iron-ingot" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "iron_ore", "count": 2 }, { "prototypeId": "coal", "count": 1 }], "outputs": [{ "prototypeId": "iron_ingot", "count": 1 }], "stationTags": ["smelting"], "craftSeconds": 4 } }
+    },
+    {
+      "id": "recipe_steel_plate",
+      "type": "recipe",
+      "name": "Стальная пластина",
+      "description": "Прокатать железные слитки в строительные пластины.",
+      "visual": { "color": "#a8b1b7", "icon": "steel" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "iron_ingot", "count": 2 }, { "prototypeId": "coal", "count": 1 }], "outputs": [{ "prototypeId": "steel_plate", "count": 1 }], "stationTags": ["smelting"], "craftSeconds": 5 } }
+    },
+    {
+      "id": "recipe_wire_spool",
+      "type": "recipe",
+      "name": "Катушка провода",
+      "description": "Собрать материал для подключения логических портов.",
+      "visual": { "color": "#d28c4a", "icon": "wire" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "iron_ingot", "count": 1 }, { "prototypeId": "fiber_rope", "count": 1 }], "outputs": [{ "prototypeId": "wire_spool", "count": 2 }], "stationTags": ["assembly"], "craftSeconds": 2.5 } }
+    },
+    {
+      "id": "recipe_gear",
+      "type": "recipe",
+      "name": "Шестерня",
+      "description": "Нарезать металлическую заготовку.",
+      "visual": { "color": "#b2a286", "icon": "gear" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "iron_ingot", "count": 1 }], "outputs": [{ "prototypeId": "gear", "count": 2 }], "stationTags": ["assembly"], "craftSeconds": 2 } }
+    },
+    {
+      "id": "recipe_glass",
+      "type": "recipe",
+      "name": "Стекло",
+      "description": "Переплавить песок в прозрачную заготовку.",
+      "visual": { "color": "#8ad1d2", "icon": "glass" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "sand_pile", "count": 3 }, { "prototypeId": "coal", "count": 1 }], "outputs": [{ "prototypeId": "glass_shard", "count": 2 }], "stationTags": ["smelting"], "craftSeconds": 3.5 } }
+    },
+    {
+      "id": "recipe_wall_kit",
+      "type": "recipe",
+      "name": "Набор деревянной стены",
+      "description": "Подготовить переносной набор для быстрой установки стены.",
+      "visual": { "color": "#a67d52", "icon": "wall-kit" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "wood_plank", "count": 5 }, { "prototypeId": "fiber_rope", "count": 1 }], "outputs": [{ "prototypeId": "wall_kit", "count": 1 }], "stationTags": ["woodworking"], "craftSeconds": 2.5 } }
+    },
+    {
+      "id": "recipe_bread",
+      "type": "recipe",
+      "name": "Хлеб",
+      "description": "Приготовить питательную еду.",
+      "visual": { "color": "#ca9558", "icon": "bread" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "berry", "count": 3 }, { "prototypeId": "fiber_bundle", "count": 1 }], "outputs": [{ "prototypeId": "bread", "count": 1 }], "stationTags": ["woodworking"], "craftSeconds": 3 } }
+    },
+    {
+      "id": "recipe_iron_pickaxe",
+      "type": "recipe",
+      "name": "Железная кирка",
+      "description": "Прочная кирка для рудных жил.",
+      "visual": { "color": "#b2a29b", "icon": "iron-pickaxe" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "iron_ingot", "count": 3 }, { "prototypeId": "wood_plank", "count": 2 }, { "prototypeId": "fiber_rope", "count": 1 }], "outputs": [{ "prototypeId": "iron_pickaxe", "count": 1 }], "stationTags": ["assembly"], "craftSeconds": 5 } }
+    },
+    {
+      "id": "recipe_wood_axe",
+      "type": "recipe",
+      "name": "Деревянный топор",
+      "description": "Собрать инструмент для рубки деревьев.",
+      "visual": { "color": "#9c7046", "icon": "axe" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "wood_plank", "count": 3 }, { "prototypeId": "stone_chunk", "count": 1 }, { "prototypeId": "fiber_rope", "count": 1 }], "outputs": [{ "prototypeId": "wood_axe", "count": 1 }], "stationTags": ["woodworking"], "craftSeconds": 2.5 } }
+    },
+    {
+      "id": "recipe_wooden_hoe",
+      "type": "recipe",
+      "name": "Деревянная мотыга",
+      "description": "Сделать инструмент для обработки почвы.",
+      "visual": { "color": "#92714f", "icon": "hoe" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "wood_plank", "count": 2 }, { "prototypeId": "fiber_rope", "count": 1 }], "outputs": [{ "prototypeId": "wooden_hoe", "count": 1 }], "stationTags": ["woodworking"], "craftSeconds": 2 } }
+    },
+    {
+      "id": "recipe_wrench",
+      "type": "recipe",
+      "name": "Гаечный ключ",
+      "description": "Механический инструмент для ремонта и логических соединений.",
+      "visual": { "color": "#9aa2a7", "icon": "wrench" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "iron_ingot", "count": 2 }, { "prototypeId": "wood_plank", "count": 1 }], "outputs": [{ "prototypeId": "wrench", "count": 1 }], "stationTags": ["assembly"], "craftSeconds": 3 } }
+    },
+    {
+      "id": "recipe_logic_multitool",
+      "type": "recipe",
+      "name": "Мультитул логики",
+      "description": "Собрать компактный инструмент для соединения портов.",
+      "visual": { "color": "#55a7a0", "icon": "multitool" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "iron_ingot", "count": 1 }, { "prototypeId": "wire_spool", "count": 2 }, { "prototypeId": "glass_shard", "count": 1 }], "outputs": [{ "prototypeId": "logic_multitool", "count": 1 }], "stationTags": ["assembly"], "craftSeconds": 4 } }
+    },
+    {
+      "id": "recipe_spear",
+      "type": "recipe",
+      "name": "Копьё",
+      "description": "Собрать длинное оружие с увеличенным радиусом удара.",
+      "visual": { "color": "#99724e", "icon": "spear" },
+      "components": { "Recipe": { "inputs": [{ "prototypeId": "wood_plank", "count": 4 }, { "prototypeId": "iron_ingot", "count": 1 }, { "prototypeId": "fiber_rope", "count": 2 }], "outputs": [{ "prototypeId": "spear", "count": 1 }], "stationTags": ["assembly"], "craftSeconds": 3.5 } }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1517">
+  <meta name="description" content="Aloterra — открытая 2D-песочница с физикой, строительством и логическими механизмами.">
+  <title>ALOTERRA — мир в твоих руках</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-orbit orbit-one"></div>
+    <div class="login-orbit orbit-two"></div>
+    <section class="login-card" aria-labelledby="brand-title">
+      <div class="brand-lockup">
+        <span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>OPEN WORLD SYSTEMS</span>
+      </div>
+      <p class="eyebrow">A WORLD THAT EMERGES</p>
+      <h1 id="brand-title">ALOTERRA</h1>
+      <p class="login-copy">Не готовая история — живая основа для твоих историй. Строй, исследуй, соединяй и придумывай правила сам.</p>
+      <form id="join-form" autocomplete="on">
+        <label class="field-label" for="nickname-input">ТВОЁ ИМЯ</label>
+        <input id="nickname-input" class="text-input" name="nickname" type="text" minlength="2" maxlength="20" placeholder="Например, Mira" autocomplete="nickname" required>
+        <div class="appearance-row">
+          <div class="appearance-color">
+            <span class="field-label">ЦВЕТ ПЕРСОНАЖА</span>
+            <div class="swatches" role="group" aria-label="Выбор цвета персонажа">
+              <button type="button" class="swatch selected" data-color="#66b6e3" style="--swatch:#66b6e3" aria-label="Голубой"></button>
+              <button type="button" class="swatch" data-color="#d98967" style="--swatch:#d98967" aria-label="Терракотовый"></button>
+              <button type="button" class="swatch" data-color="#a78bdd" style="--swatch:#a78bdd" aria-label="Лиловый"></button>
+              <button type="button" class="swatch" data-color="#9bc77a" style="--swatch:#9bc77a" aria-label="Зелёный"></button>
+              <label class="custom-swatch" title="Свой цвет">
+                <input id="color-input" type="color" value="#66b6e3" aria-label="Свой цвет персонажа">
+                <span>＋</span>
+              </label>
+            </div>
+          </div>
+          <div class="appearance-style">
+            <label class="field-label" for="style-input">ОБРАЗ</label>
+            <select id="style-input" class="select-input">
+              <option value="wanderer">Путник</option>
+              <option value="mechanic">Механик</option>
+              <option value="botanist">Ботаник</option>
+              <option value="cartographer">Картограф</option>
+            </select>
+          </div>
+        </div>
+        <label class="field-label" for="admin-key-input">КЛЮЧ АДМИНИСТРАТОРА <span class="optional">НЕОБЯЗАТЕЛЬНО</span></label>
+        <input id="admin-key-input" class="text-input" type="password" placeholder="Оставь пустым, если не хост" autocomplete="off">
+        <button class="primary-button join-button" type="submit"><span>ВОЙТИ В МИР</span><b aria-hidden="true">↗</b></button>
+      </form>
+      <div class="server-status"><span id="status-dot" class="status-dot"></span><span id="connection-status">Проверяем связь с миром…</span></div>
+      <div class="login-foot"><span>30 TICKS / SECOND</span><span>LOCAL WORLD · v0.1</span></div>
+    </section>
+    <div class="login-side-note">BUILD<br>YOUR<br>ALOTERRA</div>
+  </div>
+
+  <main id="game-screen" class="game-screen hidden" aria-label="Игровой мир Aloterra">
+    <canvas id="world-canvas" aria-label="Игровое поле" tabindex="0"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="topbar glass-panel">
+      <div class="mini-brand"><span class="brand-glyph tiny" aria-hidden="true"><i></i><i></i><i></i></span><strong>ALOTERRA</strong><span class="topbar-divider"></span><span id="world-label" class="muted-label">WORLD</span></div>
+      <div class="world-metrics"><span class="metric-dot"></span><span id="clock-label">ДЕНЬ</span><span class="metric-separator">·</span><span id="weather-label">ЯСНО</span><span class="metric-separator">·</span><span id="player-count">1 ИГРОК</span></div>
+      <div class="top-actions"><button id="build-toggle" class="small-button" title="Строительство (B)">⌂ <span>СТРОИТЬ</span></button><button id="admin-toggle" class="small-button admin-button hidden" title="Панель администратора">✦ <span>АДМИН</span></button><button id="leave-button" class="icon-button" title="Выйти в меню">⤴</button></div>
+    </header>
+
+    <section class="right-rail">
+      <div class="minimap-card glass-panel"><div class="section-heading"><span>ОБЗОР</span><span class="live-pip"></span></div><canvas id="minimap" width="180" height="130" aria-label="Мини-карта"></canvas><div class="map-legend"><i></i> ВЫ <b id="map-coordinates">—</b></div></div>
+      <div class="players-card glass-panel"><div class="section-heading"><span>ИГРОКИ</span><span id="players-count-small">01</span></div><ul id="players-list" class="players-list"></ul></div>
+    </section>
+
+    <section id="vitals-card" class="vitals-card glass-panel" aria-label="Состояние персонажа">
+      <div class="vital-row"><div class="vital-heading"><span>ЗДОРОВЬЕ</span><b id="health-value">100 / 100</b></div><div class="vital-track health-track"><i id="health-fill"></i></div></div>
+      <div class="vital-row"><div class="vital-heading"><span>СЫТОСТЬ</span><b id="hunger-value">100 / 100</b></div><div class="vital-track hunger-track"><i id="hunger-fill"></i></div></div>
+    </section>
+
+    <div id="interaction-prompt" class="interaction-prompt hidden"></div>
+    <div id="crosshair" class="crosshair" aria-hidden="true"><i></i><b></b></div>
+
+    <section class="chat-panel glass-panel" aria-label="Игровой чат">
+      <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <button id="chat-channel" class="channel-button" type="button" title="Переключить канал">МИР</button>
+        <input id="chat-input" type="text" maxlength="280" placeholder="Сообщение или /команда…" autocomplete="off" aria-label="Сообщение в чат">
+        <button class="chat-send" type="submit" aria-label="Отправить">↗</button>
+      </form>
+    </section>
+
+    <div class="bottom-hud">
+      <div class="action-hints"><span><kbd>W A S D</kbd> ДВИЖЕНИЕ</span><span><kbd>ЛКМ</kbd> ДЕЙСТВИЕ</span><span><kbd>ПКМ</kbd> ВЗАИМОДЕЙСТВИЕ</span><span><kbd>E</kbd> ИНВЕНТАРЬ</span></div>
+      <div id="hotbar" class="hotbar glass-panel" aria-label="Хотбар"></div>
+      <div class="hotbar-actions"><button id="use-button" class="small-button" title="Использовать / бросить выбранный предмет">F <span>ИСПОЛЬЗОВАТЬ</span></button><button id="inventory-toggle" class="small-button" title="Инвентарь (E / Tab)">▦ <span>ИНВЕНТАРЬ</span></button></div>
+    </div>
+
+    <aside id="inventory-panel" class="side-panel glass-panel hidden" aria-label="Инвентарь и крафт">
+      <div class="panel-header"><div><p class="eyebrow">ТВОИ ВЕЩИ</p><h2>Снаряжение</h2></div><button class="icon-button close-panel" data-close="inventory-panel" aria-label="Закрыть">×</button></div>
+      <div class="tab-row"><button class="tab-button active" data-tab="inventory-view">ИНВЕНТАРЬ</button><button class="tab-button" data-tab="craft-view">КРАФТ</button></div>
+      <div id="inventory-view" class="tab-content active"><div class="slot-grid inventory-grid" id="inventory-grid"></div><p class="panel-note">Перетащи предметы между слотами. Выбранный хотбар подсвечен.</p></div>
+      <div id="craft-view" class="tab-content"><div id="recipe-list" class="recipe-list"></div></div>
+      <div class="panel-footer"><span id="inventory-capacity">0 / 24 СЛОТОВ</span><span>КРАФТ — ПО РЕЦЕПТАМ МИРА</span></div>
+    </aside>
+
+    <aside id="build-panel" class="side-panel glass-panel hidden" aria-label="Строительство">
+      <div class="panel-header"><div><p class="eyebrow">СОЗДАЙ СВОЁ</p><h2>Строительство</h2></div><button class="icon-button close-panel" data-close="build-panel" aria-label="Закрыть">×</button></div>
+      <p class="panel-note">Выбери чертёж, затем щёлкни по клетке мира. Молоток должен быть выбран в хотбаре.</p>
+      <input id="build-search" class="text-input compact-input" type="search" placeholder="Найти чертёж…" aria-label="Поиск чертежей">
+      <div id="build-list" class="prototype-list"></div>
+      <div class="panel-footer"><span id="build-selection">ЧЕРТЁЖ НЕ ВЫБРАН</span><button id="cancel-build" class="text-button">ОТМЕНА</button></div>
+    </aside>
+
+    <aside id="admin-panel" class="side-panel admin-panel glass-panel hidden" aria-label="Админ-панель">
+      <div class="panel-header"><div><p class="eyebrow">WORLD CONTROL</p><h2>Админ-панель</h2></div><button class="icon-button close-panel" data-close="admin-panel" aria-label="Закрыть">×</button></div>
+      <div class="admin-quick-actions"><button id="pvp-toggle" class="admin-action">PvP: ВЫКЛ</button><button data-time="day" class="admin-action">☼ ДЕНЬ</button><button data-time="night" class="admin-action">☾ НОЧЬ</button></div>
+      <p class="panel-note">Выдаёт предмет из выбранной ячейки хотбара в указанном количестве.</p>
+      <div class="admin-give-row"><input id="admin-give-count" class="text-input compact-input" type="number" min="1" max="999" value="1" aria-label="Количество"><button id="admin-give-button" class="primary-button compact-primary">ВЫДАТЬ</button></div>
+      <input id="admin-search" class="text-input compact-input" type="search" placeholder="Найти прототип для спавна…" aria-label="Поиск прототипов">
+      <div id="admin-prototype-list" class="prototype-list admin-prototype-list"></div>
+      <div class="panel-footer"><span>КЛИК ПО ПРОТОТИПУ — SPAWN</span><span>SERVER AUTHORITY</span></div>
+    </aside>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+    <div id="disconnect-banner" class="disconnect-banner hidden">СВЯЗЬ ПОТЕРЯНА · переподключаемся…</div>
+  </main>
+
+  <dialog id="sign-dialog" class="modal glass-panel">
+    <form id="sign-form" method="dialog">
+      <div class="panel-header"><div><p class="eyebrow">СООБЩЕНИЕ МИРУ</p><h2>Табличка</h2></div><button id="sign-close" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
+      <p id="sign-preview" class="sign-preview"></p>
+      <label class="field-label" for="sign-text">РЕДАКТИРОВАТЬ ТЕКСТ</label>
+      <textarea id="sign-text" class="text-input textarea-input" maxlength="1000" rows="5"></textarea>
+      <div class="modal-actions"><span id="sign-limit" class="muted-label">0 / 280</span><button id="sign-save" class="primary-button compact-primary" type="submit">СОХРАНИТЬ</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="code-dialog" class="modal glass-panel">
+    <form id="code-form" method="dialog">
+      <div class="panel-header"><div><p class="eyebrow">ACCESS CONTROL</p><h2 id="code-title">Кодовый замок</h2></div><button id="code-close" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
+      <p id="code-description" class="modal-copy">Введи код замка.</p>
+      <label id="current-code-label" class="field-label hidden" for="current-code-input">ТЕКУЩИЙ КОД</label>
+      <input id="current-code-input" class="text-input code-input hidden" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="off">
+      <label id="new-code-label" class="field-label hidden" for="new-code-input">НОВЫЙ КОД · 4–8 ЦИФР</label>
+      <input id="new-code-input" class="text-input code-input hidden" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="new-password">
+      <label id="toggle-code-label" class="field-label hidden" for="toggle-code-input">КОД</label>
+      <input id="toggle-code-input" class="text-input code-input hidden" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="off">
+      <div class="modal-actions code-actions"><button id="code-configure" class="text-button hidden" type="button">ЗАДАТЬ / СМЕНИТЬ КОД</button><button id="code-submit" class="primary-button compact-primary" type="submit">ПРОДОЛЖИТЬ</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="container-dialog" class="modal container-modal glass-panel">
+    <div class="panel-header"><div><p class="eyebrow">ОБЩЕЕ ХРАНИЛИЩЕ</p><h2 id="container-title">Контейнер</h2></div><button class="icon-button" id="container-close" aria-label="Закрыть">×</button></div>
+    <div class="container-columns"><section><div class="container-subheading">ТВОЙ ИНВЕНТАРЬ</div><div id="container-player-grid" class="slot-grid container-grid"></div></section><div class="transfer-arrows">⇄</div><section><div class="container-subheading">ХРАНИЛИЩЕ</div><div id="container-storage-grid" class="slot-grid container-grid"></div></section></div>
+    <p class="panel-note">Выбери слот слева, затем слот справа, чтобы переложить предмет. Клик в обратном порядке — забрать.</p>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
